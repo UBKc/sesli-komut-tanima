@@ -1,0 +1,6 @@
+torch
+soundfile
+onnx
+onnxruntime
+matplotlib
+numpy
