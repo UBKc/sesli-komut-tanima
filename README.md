@@ -59,7 +59,7 @@ En çok karışan kelimeler (test, seed 0):
 
 ## Çıkardığım sonuçlar
 
-- **Hataların çoğu birbirine benzeyen kelimelerde.** "tree"/"three", "go"/"no", "forward"/"four", "off"/"up" gibi. Kelimenin başı aynı olunca ya da tek bir ses farklı olunca model karıştırıyor. "tree" kayıtlarının 17'si "three" sanılmış.
+- **En çok karışan çiftler birbirine benzeyen kelimeler.** "tree"/"three", "go"/"no", "forward"/"four", "off"/"up" gibi. Kelimenin başı aynı olunca ya da tek bir ses farklı olunca model karıştırıyor. "tree" kayıtlarının 17'si "three" sanılmış. Ama hatalar geniş dağılıyor: yukarıdaki tablodaki altı satır, 407 hatanın sadece 67'si.
 - **En kötü sınıflar az örneği olan yeni kelimeler.** En düşük doğruluk forward (%83,9), tree (%86,5), follow (%89,5) ve learn (%90,7). forward, follow ve learn, eğitimde en az örneği olan sınıflar arasında. Az veri ve benzer bir kelimenin olması birleşince doğruluk düşüyor.
 - **Seed değişince sonuç çok az oynuyor** (%96,30 ve %96,11). Zatürre projesindeki kadar değişkenlik yok, çünkü burada test seti 11 bin kayıt ve doğrulama ile test aynı kaynaktan geliyor.
 - **Küçük bir model yeterli.** 1 MB'tan küçük bir model işlemcide 1 ms'nin altında çalışıyor. Raspberry Pi'de denemedim, ama atık kutusu projesindeki gibi bir cihazda sesli komut için yeterli olacağını düşünüyorum (bu benim tahminim).
@@ -82,9 +82,12 @@ En çok karışan kelimeler (test, seed 0):
 
 ## Çalıştırma
 
+Özellik çıkarma, eğitim ve değerlendirme NVIDIA ekran kartı istiyor. Windows'ta normal kurulum PyTorch'un işlemci sürümünü getirdiği için önce CUDA sürümünü kurmak gerekiyor.
+
 ```
+pip install torch --index-url https://download.pytorch.org/whl/cu128
 pip install -r requirements.txt
-# speech_commands_v0.02.tar.gz dosyasini indirip data/ham klasorune ac
+# http://download.tensorflow.org/data/speech_commands_v0.02.tar.gz dosyasini (2,4 GB) indirip data/ham klasorune ac
 python veri_hazirla.py --ham data/ham
 python egitim.py
 python degerlendir.py --onnx
